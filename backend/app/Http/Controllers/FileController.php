@@ -201,7 +201,7 @@ class FileController extends Controller
 
         $remainingStorage = $mod->currentStorage;
         $val = $request->val([
-            'name' => 'string|min_strict:1|max:100',
+            'name' => 'string|min_strict:1|required_without:actual_file|nullable|max:100',
             'actual_file' => "nullable|file|max:{$remainingStorage}"
         ]);
 
@@ -219,9 +219,19 @@ class FileController extends Controller
             [$uploadedFile, $name, $type] = ModService::attemptUpload($mod, $actualFile);
         }
 
+        $customName = Arr::get($val, 'name');
+        // Use file name if no custom name is set
+        if (isset($uploadedFile) && empty($customName)) {
+            $customName = $uploadedFile->getClientOriginalName();
+            $offset = strpos($customName, '.');
+            if ($offset !== false) {
+                $customName = substr($customName, 0, $offset + 1);
+            }
+        }
+
         $file = $mod->files()->create([
             // This is not the actual name of the file stored in our storage
-            'name' => isset($uploadedFile) ? explode('.', $uploadedFile->getClientOriginalName())[0] : explode('.', $val['name'])[0],
+            'name' => Utils::safeFileName($customName),
             'desc' => $val['desc'],
             'version_type' => $val['version_type'] ?? 'release',
             'user_id' => $this->userId(),
