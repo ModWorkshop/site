@@ -229,9 +229,11 @@ class FileController extends Controller
             }
         }
 
+        $customName = Utils::safeFileName($customName);
+
         $file = $mod->files()->create([
             // This is not the actual name of the file stored in our storage
-            'name' => Utils::safeFileName($customName),
+            'name' => empty($customName) ? 'NA' : $customName,
             'desc' => $val['desc'],
             'version_type' => $val['version_type'] ?? 'release',
             'user_id' => $this->userId(),
