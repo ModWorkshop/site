@@ -72,7 +72,7 @@
 		</m-flex>
 		<md-editor v-model="currentLink.desc" rows="8" :label="$t('description')"/>
 		<m-flex>
-			<m-input v-model="currentLink.label" :label="$t('label')"/>
+			<m-input v-model="currentLink.label" :label="$t('label')" maxlength="50"/>
 			<m-input v-model="currentLink.display_order" :label="$t('order')"/>
 		</m-flex>
 		<m-select v-model="currentLink.image_id" :label="$t('thumbnail')" :options="mod.images" :filterable="false" clearable null-clear>

@@ -24,7 +24,7 @@ class FileRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'label' => 'string|nullable|max:100',
+            'label' => 'string|nullable|max:30',
             'desc' => 'string|nullable|max:1000',
             'version_type' => 'string|in:release,beta,alpha|nullable',
             'version' => 'string|nullable|max:255',

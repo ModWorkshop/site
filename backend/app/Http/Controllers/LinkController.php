@@ -65,7 +65,7 @@ class LinkController extends Controller
             'name' => 'required|min_strict:3|max:255',
             'url' => 'required|url|min:3|max:1000',
             'desc' => 'string|nullable|max:1000',
-            'label' => 'string|nullable|max:100',
+            'label' => 'string|nullable|max:30',
             'version' => 'string|nullable|max:255',
             'display_order' => 'integer|min:-1000|max:1000|nullable',
             'image_id' => 'int|nullable|exists:images,id'
