@@ -25,6 +25,7 @@ interface MainStore {
 	tags: Paginator<Tag> | null;
 	settings: Settings | null;
 	maintenanceMode: boolean;
+	currentRouteUsersOnly: boolean;
 }
 
 let lastTimeout;
@@ -47,6 +48,7 @@ export const useStore = defineStore('main', {
 		tags: null,
 		user: null,
 		maintenanceMode: false,
+		currentRouteUsersOnly: false,
 		ads: []
 	}),
 	getters: {
@@ -67,6 +69,9 @@ export const useStore = defineStore('main', {
 		},
 		gameBan(state) {
 			return state.currentGame?.user_data?.ban;
+		},
+		isCurrentRouteUsersOnly(state) {
+			return state.currentRouteUsersOnly;
 		}
 	},
 	actions: {
@@ -157,8 +162,8 @@ export const useStore = defineStore('main', {
 		async logout(redirect: string | boolean = '/') {
 			const router = useRouter();
 
-			if (typeof (redirect) === 'string') {
-				router.push(redirect);
+			if (typeof (redirect) === 'string' || this.currentRouteUsersOnly) {
+				router.push(typeof redirect === 'string' ? redirect : '/');
 			}
 
 			await postRequest('/logout');
@@ -243,6 +248,10 @@ export const useStore = defineStore('main', {
 				return game.user_data.permissions[perm] === true;
 			}
 			return false;
+		},
+
+		setCurrentRouteUsersOnly(status: boolean) {
+			this.currentRouteUsersOnly = status;
 		}
 	}
 });

@@ -10,6 +10,7 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
 	if (!loadedData.value || to.path !== from.path || to.fullPath === from.fullPath) {
 		// Don't keep the game since we could go to the home page where there's no specificed game.
 		store.currentGame = null;
+		store.currentRouteUsersOnly = false;
 
 		try {
 			if (!loadedData.value) {

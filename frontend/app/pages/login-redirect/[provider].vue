@@ -41,7 +41,9 @@ if (import.meta.client) {
 			attemptLoginUser('/');
 		}
 	} catch (e) {
-		handleError(e);
+		handleError(e, {
+			400: $t('sso_fail')
+		});
 	}
 }
 </script>

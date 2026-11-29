@@ -1,5 +1,5 @@
 <template>
-	<m-form v-model="userForm" float-save-gui autocomplete="off" :flush-changes="fc" @submit="save">
+	<m-form v-if="user" v-model="userForm" float-save-gui autocomplete="off" :flush-changes="fc" @submit="save">
 		<m-flex gap="2" column>
 			<m-alert v-if="isMe && !user.signable" color="warning" :title="$t('sso_only_warning')" :desc="$t('sso_only_warning_desc')"/>
 			<h2>{{ $t('account_tab') }}</h2>
@@ -147,6 +147,13 @@ async function save() {
 		if (isMe) {
 			setUser(nextUser);
 			Object.assign(user, nextUser);
+			if (userForm.email !== nextUser.email && nextUser.pending_email === userForm.email) {
+				showToast({
+					desc: $t('pending_email_alert'),
+					duration: 5000
+				});
+			}
+			userForm.email = nextUser.email;
 		}
 
 		fc.trigger(userForm);

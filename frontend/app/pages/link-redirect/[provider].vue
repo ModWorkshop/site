@@ -41,6 +41,7 @@ if (import.meta.client) {
 		user!.activated = true;
 	} catch (e) {
 		handleError(e, {
+			400: $t('sso_fail'),
 			409: t('account_already_linked')
 		});
 	}
