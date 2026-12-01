@@ -1,5 +1,6 @@
 <template>
 	<page-block>
+		<Title>{{ $t('verify_email_title') }}</Title>
 		<m-flex column class="mx-auto">
 			<h2 class="mx-auto">{{ $t(verifying ? 'verifying_email' : 'verified_email') }}</h2>
 			<m-button :loading="verifying" class="mx-auto" to="/">{{ $t('back_to_home') }}</m-button>
@@ -31,7 +32,7 @@ if (import.meta.client && user) {
 		reloadUser();
 	} catch (e) {
 		if (e instanceof FetchError && e.response) {
-			showError({ statusCode: e.response.status, statusMessage: e.response.statusText });
+			showError({ statusCode: e.response.status, statusMessage: e.response.statusText, message: $t('verify_email_fail') });
 		}
 	}
 }

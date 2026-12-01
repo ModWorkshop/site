@@ -16,7 +16,8 @@ use Arr;
 use Auth;
 use Cache;
 use Carbon\Carbon;
-use Chr15k\MeilisearchAdvancedQuery\MeilisearchQuery;
+use Chr15k\MeilisearchAdvancedQuery\Enums\Operator;
+use Chr15k\MeilisearchAdvancedQuery\MeilisearchAdvancedQuery;
 use Closure;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\UploadedFile;
@@ -63,18 +64,18 @@ class ModService {
 
     public static function meilisearch(array $val=[], ?callable $filterFunc=null, ?callable $queryFunc=null) {
         $user = Auth::user();
-        $modSearch = MeilisearchQuery::for(Mod::class);
+        $modSearch = MeilisearchAdvancedQuery::query();
 
         // Sorting
         $sortBy = Arr::get($val, 'sort', 'bumped_at');
+        $sort = null;
         if (isset(self::SORT_OPTIONS[$sortBy]) || $sortBy == 'hot_score') {
             if ($sortBy === 'name') {
-                $modSearch->sort('name:asc');
+                $sort = ['name:asc'];
             } else if ($sortBy != 'best_match') {
-                $modSearch->sort($sortBy.':desc');
+                $sort = [$sortBy.':desc'];
             }
         }
-
 
         $game = self::getGame($val);
 
@@ -84,12 +85,12 @@ class ModService {
 
         // User ownership
         if (!$user?->hasPermission('manage-mods', $game)) {
-            $modSearch->where(function(MeilisearchQuery $search) use ($user) {
-                $search->where('listed', true);
+            $modSearch->where(function(MeilisearchAdvancedQuery $search) use ($user) {
+                $search->where('listed', Operator::EQ, true);
 
                 if (isset($user)) {
-                    $search->orWhere('user_id', $user->id)
-                        ->orWhere('member_ids', $user->id);
+                    $search->orWhere('user_id', Operator::EQ, $user->id)
+                        ->orWhere('member_ids', Operator::EQ, $user->id);
                 }
                 return $search;
             });
@@ -121,7 +122,7 @@ class ModService {
         // Queries/filters
         $gameId = $game?->id;
         if (isset($gameId)) {
-            $modSearch->where('game_id', $gameId);
+            $modSearch->where('game_id', Operator::EQ, $gameId);
         }
 
         if (isset($val['category_id'])) {
@@ -133,13 +134,13 @@ class ModService {
             $modSearch->where(function($search) use ($val) {
                 $collab = $val['collab'] ?? false;
                 if ($collab) {
-                    $search = $search->where('member_ids', $val['user_id']);
+                    $search = $search->where('member_ids', Operator::EQ, $val['user_id']);
                 } else {
-                    $search = $search->where('user_id', $val['user_id']);
+                    $search = $search->where('user_id', Operator::EQ, $val['user_id']);
                 }
 
                 if (!$collab && ($val['including_collab'] ?? false)) {
-                    $search = $search->orWhere('member_ids', $val['user_id']);
+                    $search = $search->orWhere('member_ids', Operator::EQ, $val['user_id']);
                 }
 
                 return $search;
@@ -176,7 +177,7 @@ class ModService {
 
         $limit = Arr::get($val, 'limit', 20);
 
-        $builder = $modSearch->search($val['query'] ?? '');
+        $builder = $modSearch->forModel(Mod::class)->search($val['query'] ?? '', $sort);
 
         $builder->query(function(Builder $q) use ($builder, $queryFunc, $val, $game) {
                 if (isset($queryFunc)) {

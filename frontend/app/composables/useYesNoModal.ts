@@ -5,6 +5,7 @@ interface YesNoModalOptions {
 	descType?: string;
 	yes?: (error?: (e) => void) => Promise<void>;
 	no?: (error?: (e) => void) => Promise<void>;
+	close?: () => void;
 }
 
 export interface YesNoModal extends YesNoModalOptions {
@@ -40,7 +41,13 @@ export default function () {
 				}
 			},
 			closed() {
-				remove(yesNoModals.value, modal);
+				if (options.close) {
+					options.close();
+				}
+
+				setTimeout(() => {
+					remove(yesNoModals.value, modal);
+				}, 500);
 			}
 		};
 		yesNoModals.value.push(modal);

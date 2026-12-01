@@ -74,7 +74,7 @@
 			</m-flex>
 			<md-editor v-model="currentFile.desc" rows="8" :label="$t('description')"/>
 			<m-flex>
-				<m-input v-model="currentFile.label" :label="$t('label')"/>
+				<m-input v-model="currentFile.label" :label="$t('label')" maxlength="30"/>
 				<m-input v-model="currentFile.display_order" :label="$t('order')"/>
 			</m-flex>
 			<m-select v-model="currentFile.image_id" :label="$t('thumbnail')" :options="mod.images" :filterable="false" clearable null-clear>

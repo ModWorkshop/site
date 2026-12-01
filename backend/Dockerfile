@@ -1,5 +1,5 @@
 #syntax=docker/dockerfile:1
-FROM dunglas/frankenphp:1.13.3-php8.3-bookworm AS build
+FROM dunglas/frankenphp:1.14.0-php8.5-bookworm AS build
 
 RUN apt-get update && apt-get install -y --no-install-recommends supervisor p7zip-full
 
@@ -100,4 +100,4 @@ RUN chown -R devuser:devuser /app
 USER devuser
 
 # Install composer packages
-CMD ["/bin/sh", "-c", "composer install --no-interaction --ignore-platform-req=php && php artisan mws:install --auto && (php artisan schedule:work &) && php artisan serve --host=0.0.0.0"]
+CMD ["/bin/sh", "-c", "composer install --no-interaction --ignore-platform-req=php && php artisan mws:install --auto && (php -d max_execution_time=0 artisan schedule:work &) && php artisan serve --host=0.0.0.0"]

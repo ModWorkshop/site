@@ -167,6 +167,7 @@ export interface Mod {
 	mod_type: string;
 	custom_mod_type: string;
 	highlighted?: boolean;
+	hide_from_game_sdk?: boolean;
 }
 
 export interface Breadcrumb {
@@ -316,6 +317,7 @@ export interface User {
 	active_supporter?: Supporter;
 	has_supporter_perks?: boolean;
 	signable?: boolean;
+	has_password?: boolean;
 	extra?: {
 		default_mods_view: string;
 		default_mods_sort: string;
@@ -340,6 +342,7 @@ export interface User {
 	needs_mod_approval?: boolean;
 	purged_user?: boolean;
 	pinned_mods?: Mod[];
+	two_factor_confirmed_at?: string;
 }
 
 export interface UserForm extends User {

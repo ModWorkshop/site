@@ -72,6 +72,8 @@ const canDelete = computed(() => hasPermission('manage-games'));
 const mmUrl = getGameResourceUrl('mod-managers', vmGame.value);
 const gameSDKKey = ref(vmGame.value.game_sdk_key);
 
+const rerollGameKeyModal = useYesNoModal();
+
 const { data: modManagers } = await useFetchMany<ModManager>(() => mmUrl, {
 	query: {
 		global: true,
@@ -98,7 +100,12 @@ function submit() {
 }
 
 async function rerollGameSDKKey() {
-	const newKey = await postRequest<string>(`games/${vmGame.value.id}/reroll-game-sdk-key`);
-	gameSDKKey.value = newKey;
+	rerollGameKeyModal({
+		desc: 'Are you sure you want to reroll the game SDK key? This is a dangerous action!',
+		yes: async () => {
+			const newKey = await postRequest<string>(`games/${vmGame.value.id}/reroll-game-sdk-key`);
+			gameSDKKey.value = newKey;
+		}
+	});
 }
 </script>

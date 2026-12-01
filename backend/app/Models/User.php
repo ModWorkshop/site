@@ -32,6 +32,7 @@ use Illuminate\Notifications\DatabaseNotification;
 use Illuminate\Notifications\DatabaseNotificationCollection;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Notifications\Notification as NotificationsNotification;
+use Laravel\Fortify\TwoFactorAuthenticatable;
 use Laravel\Sanctum\HasApiTokens;
 use Laravel\Sanctum\PersonalAccessToken;
 use Laravel\Scout\Searchable;
@@ -179,6 +180,13 @@ use Str;
  * @property-read int|null $pinned_mods_count
  * @method static Builder<static>|User whereNeedsModApproval($value)
  * @method static Builder<static>|User wherePurgedUser($value)
+ * @property string|null $two_factor_secret
+ * @property string|null $two_factor_recovery_codes
+ * @property string|null $two_factor_confirmed_at
+ * @property-read mixed $page_url
+ * @method static Builder<static>|User whereTwoFactorConfirmedAt($value)
+ * @method static Builder<static>|User whereTwoFactorRecoveryCodes($value)
+ * @method static Builder<static>|User whereTwoFactorSecret($value)
  * @mixin Eloquent
  */
 class User extends Model implements
@@ -189,6 +197,8 @@ class User extends Model implements
 {
     use HasFactory, HasApiTokens, Notifiable, Reportable, Searchable;
     use Authenticatable, Authorizable, CanResetPassword, MustVerifyEmailTrait;
+
+    use TwoFactorAuthenticatable;
 
     protected $saveToReport = ['bio', 'custom_title'];
 
@@ -247,6 +257,10 @@ class User extends Model implements
         'bio',
         'custom_title',
         'created_at',
+
+        'two_factor_recovery_codes',
+        'two_factor_secret',
+        'two_factor_confirmed_at' // Should also be private, duh
     ];
 
     /**
@@ -526,6 +540,11 @@ class User extends Model implements
 
     #region Attributes
 
+    public function hasPassword(): Attribute
+{
+        return Attribute::make(fn($value, $attrs) => isset($attrs['password']));
+    }
+
     /**
      * Checks if the user has a password and email set to be able to login into the account
      * Used to check whether the user can remove SSO.
@@ -767,12 +786,21 @@ class User extends Model implements
             abort(422);
         }
 
-        $this->forceFill([
-            'pending_email' => $email,
-            'pending_email_set_at' => Carbon::now()
-        ]);
+        if (app()->isLocal() && empty(env('MAIL_FROM_ADDRESS'))) {
+            $this->forceFill([ // Only for local
+                'email' => $email,
+                'pending_email' => null,
+                'pending_email_set_at' => null,
+                'email_verified_at' => $this->freshTimestamp(),
+            ]);
+        } else {
+            $this->forceFill([
+                'pending_email' => $email,
+                'pending_email_set_at' => Carbon::now()
+            ]);
 
-        $this->sendEmailVerification();
+            $this->sendEmailVerification();
+        }
 
         $this->save();
     }

@@ -4,14 +4,15 @@ namespace App\Services;
 use App\Models\User;
 use Arr;
 use Auth;
+use Chr15k\MeilisearchAdvancedQuery\Enums\Operator;
+use Chr15k\MeilisearchAdvancedQuery\MeilisearchAdvancedQuery;
 use Str;
-use Chr15k\MeilisearchAdvancedQuery\MeilisearchQuery;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Number;
 
 class UserService {
     public static function meilisearch(array $val) {
-        $search = MeilisearchQuery::for(User::class);
+        $search = MeilisearchAdvancedQuery::query();
         $me = Auth::user();
         $game = APIService::currentGame();
         // $q->withCount('viewableMods');
@@ -22,7 +23,7 @@ class UserService {
 
         if (isset($query) && !empty($query)) {
             if (ctype_digit($query) && $query < PHP_INT_MAX) {
-                $search->where('id', $query);
+                $search->where('id', Operator::EQ, $query);
             }
         }
 
@@ -41,17 +42,20 @@ class UserService {
         }
 
         if (!$me?->hasPermission('moderate-users')) {
-            $search->where('purged_user', false);
+            $search->where('purged_user', Operator::EQ, false);
         }
 
         $query = $val['query'] ?? '';
 
+        $sort = null;
         if (empty($query)) {
-            $search->sort('id:asc');
+            $sort = ['id:asc'];
         }
 
         $limit = Arr::get($val, 'limit', 20);
-        $users = $search->search($query)->paginate(Number::clamp($limit, 1, 100));
+        $users = $search->forModel(User::class)
+            ->search($query, $sort)
+            ->paginate(Number::clamp($limit, 1, 100));
         return $users;
     }
 

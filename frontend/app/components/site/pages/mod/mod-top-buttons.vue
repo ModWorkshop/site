@@ -13,8 +13,8 @@
 					<m-dropdown-item v-if="mod.images?.length" @click="deleteAllImages">{{ $t('delete_images') }}</m-dropdown-item>
 					<m-dropdown-item v-if="mod.files?.data.length" @click="deleteAllFiles">{{ $t('delete_files') }}</m-dropdown-item>
 					<div class="dropdown-splitter"/>
-					<m-dropdown-item v-if="!mod.highlighted" @click="showHighlightMod = true">Highlight Mod</m-dropdown-item>
-					<m-dropdown-item v-else @click="UnhighlightMod">Unhighlight Mod</m-dropdown-item>
+					<m-dropdown-item v-if="!mod.highlighted" @click="showHighlightMod = true">Highlight Mod (Game SDK)</m-dropdown-item>
+					<m-dropdown-item v-else @click="UnhighlightMod">Unhighlight Mod (Game SDK)</m-dropdown-item>
 				</template>
 			</m-dropdown>
 

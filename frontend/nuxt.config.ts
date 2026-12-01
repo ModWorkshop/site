@@ -19,21 +19,11 @@ export default defineNuxtConfig({
 		name: 'ModWorkshop'
 	},
 
-	// app: {
-	// 	head: {
-	// 		script: [
-	// 			{
-	// 				'innerHTML': 'window.nitroAds=window.nitroAds||{createAd:function(){return new Promise(e=>{window.nitroAds.queue.push(["createAd",arguments,e])})},addUserToken:function(){window.nitroAds.queue.push(["addUserToken",arguments])},queue:[]};',
-	// 				'data-cfasync': false
-	// 			},
-	// 			{
-	// 				'src': 'https://s.nitropay.com/ads-92.js',
-	// 				'data-cfasync': false,
-	// 				'async': true
-	// 			}
-	// 		]
-	// 	}
-	// },
+	app: {
+		head: {
+			title: 'ModWorkshop'
+		}
+	},
 
 	umami: {
 		ignoreLocalhost: true,
@@ -47,7 +37,7 @@ export default defineNuxtConfig({
 			siteUrl: '',
 			storageUrl: '',
 			hcaptchaSiteKey: '',
-			version: '3.8.2',
+			version: '3.8.3',
 			presignedUpload: false,
 			commitHash: ''
 		},
@@ -143,6 +133,7 @@ export default defineNuxtConfig({
 		'~/components/site',
 		'~/components/site/pages',
 		'~/components/site/mod',
+		'~/components/site/modals',
 		'~/components/site/notifications'
 	],
 

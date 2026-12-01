@@ -67,6 +67,7 @@ class ModResource extends BaseResource
             'mod_type' => $this->mod_type,
             'custom_mod_type' => $this->custom_mod_type,
             'highlighted' => $this->highlighted,
+            'hide_from_game_sdk' => $this->hide_from_game_sdk,
             'breadcrumb' => $this->whenAppended('breadcrumb'),
             'download' => $this->whenAppended('download'),
             'version' => $this->whenAppended('version'),
