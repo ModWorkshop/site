@@ -10,17 +10,17 @@
 	<m-alert :desc="$t('images_help')"/>
 
 	<m-flex v-if="mod.id" class="md:items-center max-md:flex-col">
-		<m-select v-model="mod.thumbnail_id" :options="images" :label="$t('thumbnail')" :filterable="false" clearable null-clear height="64px">
+		<m-select v-model="mod.thumbnail_id" :options="images" :label="$t('thumbnail')" :filterable="false" clearable null-clear height="64px" @update:model-value="updatePreviews">
 			<template #any-option="{ option }">
 				<a-thumbnail url-prefix="mods/images" :src="option.file" style="height: 64px;"/>
 			</template>
 		</m-select>
-		<m-select v-model="mod.banner_id" :options="images" :label="$t('banner')" :filterable="false" clearable null-clear height="64px">
+		<m-select v-model="mod.banner_id" :options="images" :label="$t('banner')" :filterable="false" clearable null-clear height="64px" @update:model-value="updatePreviews">
 			<template #any-option="{ option }">
 				<a-thumbnail url-prefix="mods/images" :src="option.file" style="height: 64px;"/>
 			</template>
 		</m-select>
-		<m-select v-model="mod.background_id" :disabled="!mod.user?.has_supporter_perks" :options="images" :label="true" :filterable="false" clearable null-clear height="64px">
+		<m-select v-model="mod.background_id" :disabled="!mod.user?.has_supporter_perks" :options="images" :label="true" :filterable="false" clearable null-clear height="64px" @update:model-value="updatePreviews">
 			<template #any-option="{ option }">
 				<a-thumbnail url-prefix="mods/images" :src="option.file" style="height: 64px;"/>
 			</template>
@@ -125,6 +125,22 @@ function setThumbnail(thumb?: Image) {
 function setBackground(thumb?: Image) {
 	mod.value.background_id = thumb?.id;
 	mod.value.background = thumb;
+}
+
+function updatePreviews() {
+	for (const img of images.value) {
+		if (img.id === mod.value.thumbnail_id) {
+			mod.value.thumbnail = img;
+		}
+
+		if (img.id === mod.value.banner_id) {
+			mod.value.banner = img;
+		}
+
+		if (img.id === mod.value.background_id) {
+			mod.value.background = img;
+		}
+	}
 }
 
 async function setImageOrder(img: Image, order: number) {
