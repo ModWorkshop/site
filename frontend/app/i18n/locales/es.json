@@ -387,7 +387,7 @@
     "password_error_wrong": "¡Esa contraseña no es correcta!",
     "password_and_security": "Contraseña y seguridad",
     "2fa_recovery_codes": "Códigos de recuperación",
-    "2fa_recovery_codes_desc": "Estos son tus códigos de recuperación. Si pierdes el acceso a tu autenticador, puedes usar estos códigos en su lugar. Descárgalos y mantenlos en un lugar seguro.",
+    "2fa_recovery_codes_desc": "These are your recovery codes. If you lose access to your authenticator, you may use these codes instead. Download them and keep them somewhere safe.",
     "2fa_recovery_codes_regenerate": "Regenerar códigos",
     "2fa": "Autentificación de dos factores",
     "enable_2fa": "Activar la autentificación de dos factores",
@@ -405,7 +405,7 @@
     "2fa_enter_code": "Ingresa un código de autentificación",
     "sso_only_warning": "¡Sólo estás usando el inicio de sesión social!",
     "sso_only_warning_desc": "No tienes un correo electrónico ni una contraseña establecidos y solo podrás iniciar una sesión social. ¡Es recomendable que vincules un correo electrónico a tu cuenta y establezcas una contraseña!",
-    "signable_only": "This feature is only available for users with an email and password set!",
+    "signable_only": "¡Está característica solo está disponible para los usuarios con un correo electrónico y una contraseña establecidos!",
     "private_profile_notice": "Este perfil es privado",
     "follow_with_notifs": "Seguir y recibir notificaciones sobre nuevos mods",
     "support_user": "Apoyar a este usuario",
@@ -439,6 +439,9 @@
     "unique_name_desc": "Un nombre único para tu perfil y para permitir que la gente te mencione.",
     "display_name": "Nombre público",
     "email": "Correo electrónico",
+    "pending_email_alert": "Para cambiar a la nueva dirección de correo electrónico, necesitas verificarla. Revisa tu bandeja de entrada para encontrar el enlace de verificación.",
+    "verify_email_fail": "No se pudo verificar el correo electrónico. El enlace de verificación puede haber expirado.",
+    "sso_fail": "Algo salió mal. El token SSO puede haber caducado. Inténtalo de nuevo más tarde.",
     "accounts_desc": "Vincula cuentas de los servicios que tenemos disponibles para que puedas iniciar sesión con ellas.",
     "cannot_unlink_reason": "Para desvincular tu cuenta, primero deber vincular un correo electrónico y establecer una contraseña, o vincular un servicio diferente.",
     "linked_time_ago": "Vinculado {time_ago}",
@@ -759,5 +762,7 @@
     "version_type": "Tipo de versión",
     "version_release": "Lanzamiento",
     "version_beta": "Beta",
-    "version_alpha": "Alfa"
+    "version_alpha": "Alfa",
+    "hide_from_game_sdk": "Hide mod from game SDK",
+    "hide_from_game_sdk_desc": "Hides the mod from appearing on games if for whatever reason it shouldn't appear there."
 }

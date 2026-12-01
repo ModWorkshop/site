@@ -387,7 +387,7 @@
     "password_error_wrong": "비밀번호가 틀렸습니다!",
     "password_and_security": "비밀번호 및 보안",
     "2fa_recovery_codes": "복구 코드",
-    "2fa_recovery_codes_desc": "복구 코드입니다. 인증 앱을 사용할 수 없게 되면 이 코드를 대신 사용할 수 있습니다. 다운로드하여 안전하게 보관하세요.",
+    "2fa_recovery_codes_desc": "These are your recovery codes. If you lose access to your authenticator, you may use these codes instead. Download them and keep them somewhere safe.",
     "2fa_recovery_codes_regenerate": "코드 재생성",
     "2fa": "2단계 인증",
     "enable_2fa": "2단계 인증 활성화",
@@ -439,6 +439,9 @@
     "unique_name_desc": "당신의 프로필에 대한 고유 닉네임 입니다, 또한 사람들이 당신을 언급할 수 있도록 해줍니다.",
     "display_name": "표시 닉네임",
     "email": "이메일",
+    "pending_email_alert": "For the new email address to be fully changed, you need to verify it. Check your inbox for the verification link.",
+    "verify_email_fail": "Couldn't verify email. The verification link might have expired.",
+    "sso_fail": "Something went wrong, the SSO token might've expired. Try again later.",
     "accounts_desc": "로그인하여 지원되는 서비스와 사용 중인 계정을 연결하세요.",
     "cannot_unlink_reason": "이 계정과 연결을 해제하려면 이메일과 비밀번호를 설정하거나 다른 서비스와 연결해야 합니다.",
     "linked_time_ago": "연결됨 {time_ago}",
@@ -759,5 +762,7 @@
     "version_type": "버전 유형",
     "version_release": "릴리스",
     "version_beta": "베타",
-    "version_alpha": "알파"
+    "version_alpha": "알파",
+    "hide_from_game_sdk": "Hide mod from game SDK",
+    "hide_from_game_sdk_desc": "Hides the mod from appearing on games if for whatever reason it shouldn't appear there."
 }
