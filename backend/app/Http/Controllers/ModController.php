@@ -26,7 +26,6 @@ use App\Services\Utils;
 use Arr;
 use Auth;
 use Carbon\Carbon;
-use Chr15k\MeilisearchAdvancedQuery\MeilisearchQuery;
 use DB;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Http\Request;

@@ -174,8 +174,9 @@ return [
             'rule-name' => 'custom-message',
         ],
         'h-captcha-response' => [
-            'hcaptcha' => 'Please verify that you are human.',
-        ]
+            'required' => 'Please verify that you are not a robot.',
+            'h_captcha' => 'Captcha error! try again later or contact site admin.',
+        ],
     ],
 
     /*

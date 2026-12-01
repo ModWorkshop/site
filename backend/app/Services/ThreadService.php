@@ -6,7 +6,8 @@ use App\Models\ForumCategory;
 use App\Models\Thread;
 use Arr;
 use Auth;
-use Chr15k\MeilisearchAdvancedQuery\MeilisearchQuery;
+use Chr15k\MeilisearchAdvancedQuery\Enums\Operator;
+use Chr15k\MeilisearchAdvancedQuery\MeilisearchAdvancedQuery;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Number;
 
@@ -23,17 +24,17 @@ class ThreadService {
 
     public static function meiliSearch($val) {
         $user = Auth::user();
-        $search = MeilisearchQuery::for(Thread::class);
+        $search = MeilisearchAdvancedQuery::query();
 
         if (isset($val['closed'])) {
-            $search->where('closed', $val['closed'] == 1);
+            $search->where('closed', Operator::EQ, $val['closed'] == 1);
         }
 
         $noPins = Arr::get($val, 'no_pins', false);
         if ($noPins) {
-            $search->sort('bumped_at:desc');
+            $sort = ['bumped_at:desc'];
         } else {
-            $search->sort(['pinned_at:desc', 'bumped_at:desc']);
+            $sort = ['pinned_at:desc', 'bumped_at:desc'];
         }
 
         $forumId = Arr::get($val, 'forum_id');
@@ -41,15 +42,15 @@ class ThreadService {
         if (!isset($user) || !$user->hasPermission('manage-discussions')) {
             $search->where(function($q) use ($user, $forumId) {
                 $forumCats = ForumCategory::select('id')
-                    ->when($forumId, fn($q, $forumId) => $q->where('forum_id', $forumId))
+                    ->when($forumId, fn($q, $forumId) => $q->where('forum_id', Operator::EQ, $forumId))
                     ->where(fn($q) => Utils::forumCategoriesFilter($q, true));
 
                 if (isset($user)) {
-                    return $q->where('user_id', $user?->id)
-                    ->orWhere('category_id', 'IS NULL')
+                    return $q->where('user_id', Operator::EQ, $user?->id)
+                    ->orWhere('category_id', Operator::EQ, 'IS NULL')
                     ->orWhereIn('category_id', $forumCats->pluck('id')->toArray());
                 } else {
-                    return $q->Where('category_id', 'IS NULL')
+                    return $q->Where('category_id', Operator::EQ, 'IS NULL')
                         ->orWhereIn('category_id', $forumCats->pluck('id')->toArray());
                 }
             });
@@ -57,19 +58,19 @@ class ThreadService {
 
         $tickets = Arr::pull($val, 'tickets', false);
         if ($tickets) {
-            $search->where('ticket', true);
+            $search->where('ticket', Operator::EQ, true);
         }
 
         if (isset($val['category_id'])) {
-            $search->where('category_id', $val['category_id']);
+            $search->where('category_id', Operator::EQ, $val['category_id']);
         }
 
         if (isset($val['category_name'])) {
-            $search->where('category_name', $val['category_name']);
+            $search->where('category_name', Operator::EQ, $val['category_name']);
         }
 
         if (isset($forumId)) {
-            $search->where('forum_id', $forumId);
+            $search->where('forum_id', Operator::EQ, $forumId);
         }
 
         if (!empty($val['tags'])) {
@@ -77,7 +78,7 @@ class ThreadService {
         }
 
         $limit = Arr::get($val, 'limit', 20);
-        $builder = $search->search($val['query'] ?? '');
+        $builder = $search->forModel(Thread::class)->search($val['query'] ?? '', $sort);
 
         $builder->query(function(Builder $q) use ($builder) {
             $q->forListing();
