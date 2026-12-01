@@ -42,7 +42,7 @@ class ThreadService {
         if (!isset($user) || !$user->hasPermission('manage-discussions')) {
             $search->where(function($q) use ($user, $forumId) {
                 $forumCats = ForumCategory::select('id')
-                    ->when($forumId, fn($q, $forumId) => $q->where('forum_id', Operator::EQ, $forumId))
+                    ->when($forumId, fn($q, $forumId) => $q->where('forum_id', $forumId))
                     ->where(fn($q) => Utils::forumCategoriesFilter($q, true));
 
                 if (isset($user)) {
@@ -50,7 +50,7 @@ class ThreadService {
                     ->orWhere('category_id', Operator::EQ, 'IS NULL')
                     ->orWhereIn('category_id', $forumCats->pluck('id')->toArray());
                 } else {
-                    return $q->Where('category_id', Operator::EQ, 'IS NULL')
+                    return $q->where('category_id', Operator::EQ, 'IS NULL')
                         ->orWhereIn('category_id', $forumCats->pluck('id')->toArray());
                 }
             });
