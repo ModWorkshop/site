@@ -52,6 +52,7 @@ class ModUpsertRequest extends FormRequest
             'publish' => 'boolean|nullable',
             'disable_mod_managers' => 'boolean|nullable',
             'files_are_versions' => 'boolean|nullable',
+            'hide_from_game_sdk' => 'boolean|nullable',
             'custom_mod_type' => 'string|nullable|max:128'
         ];
     }

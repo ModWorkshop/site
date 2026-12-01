@@ -275,6 +275,7 @@ class ModController extends Controller
                 unset($val['game_id']);
                 unset($val['allowed_storage']);
                 unset($val['custom_mod_type']);
+                unset($val['hide_from_game_sdk']);
             } else if ($gameId !== $mod->game_id) {
                 $val['category_id'] ??= null; // Ensure to empty the category in case we change the game.
             }
@@ -287,6 +288,7 @@ class ModController extends Controller
             if (!$this->user()->hasPermission('manage-mods', $game)) {
                 unset($val['allowed_storage']);
                 unset($val['custom_mod_type']);
+                unset($val['hide_from_game_sdk']);
             }
 
             $val['user_id'] = $request->user()->id;

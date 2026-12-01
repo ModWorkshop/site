@@ -7,7 +7,8 @@
 
 	<m-input v-model="mod.donation" :label="$t('donation')"/>
 	<m-input v-model="mod.comments_disabled" type="checkbox" :label="$t('disable_comments')"/>
-	<m-input v-if="hasPermission('manage-mods', mod.game)" v-model="mod.custom_mod_type" label="Custom Mod Type"/>
+	<m-input v-if="canManageMods" v-model="mod.hide_from_game_sdk" type="checkbox" :label="$t('hide_from_game_sdk')" :desc="$t('hide_from_game_sdk_desc')"/>
+	<m-input v-if="canManageMods" v-model="mod.custom_mod_type" label="Custom Mod Type"/>
 
 	<m-alert v-if="mod.id && canDelete" class="w-full" color="danger" :title="$t('danger_zone')">
 		<div>
@@ -29,6 +30,7 @@ const { user, hasPermission } = useStore();
 const { t } = useI18n();
 
 const superUpdate = inject<boolean>('canSuperUpdate');
+const canManageMods = computed(() => hasPermission('manage-mods', mod.value.game));
 
 const member = computed(() => user ? mod.value.members.find(member => member.id === user.id) : null);
 const canDelete = computed(() => superUpdate || member.value?.level === 'maintainer');

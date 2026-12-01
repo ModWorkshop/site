@@ -167,6 +167,7 @@ export interface Mod {
 	mod_type: string;
 	custom_mod_type: string;
 	highlighted?: boolean;
+	hide_from_game_sdk?: boolean;
 }
 
 export interface Breadcrumb {
