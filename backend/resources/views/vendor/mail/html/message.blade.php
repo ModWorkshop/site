@@ -2,7 +2,7 @@
 {{-- Header --}}
 <x-slot:header>
 <x-mail::header :url="config('app.url')">
-    <img src="https://modworkshop.net/assets/mws_logo_black.svg" class="logo" alt="ModWorkshop Logo">
+    <img src="https://modworkshop.net/assets/mws_logo_black.png" class="logo" alt="ModWorkshop Logo">
 </x-mail::header>
 </x-slot:header>
 
