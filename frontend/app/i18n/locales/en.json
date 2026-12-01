@@ -762,5 +762,7 @@
 	"version_type": "Version Type",
 	"version_release": "Release",
 	"version_beta": "Beta",
-	"version_alpha": "Alpha"
+	"version_alpha": "Alpha",
+	"hide_from_game_sdk": "Hide mod from game SDK",
+	"hide_from_game_sdk_desc": "Hides the mod from appearing on games if for whatever reason it shouldn't appear there."
 }
