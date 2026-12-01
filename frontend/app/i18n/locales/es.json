@@ -387,7 +387,7 @@
     "password_error_wrong": "¡Esa contraseña no es correcta!",
     "password_and_security": "Contraseña y seguridad",
     "2fa_recovery_codes": "Códigos de recuperación",
-    "2fa_recovery_codes_desc": "Estos son tus códigos de recuperación. Si pierdes el acceso a tu autenticador, puedes usar estos códigos en su lugar. Descárgalos y mantenlos en un lugar seguro.",
+    "2fa_recovery_codes_desc": "These are your recovery codes. If you lose access to your authenticator, you may use these codes instead. Download them and keep them somewhere safe.",
     "2fa_recovery_codes_regenerate": "Regenerar códigos",
     "2fa": "Autentificación de dos factores",
     "enable_2fa": "Activar la autentificación de dos factores",
