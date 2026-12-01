@@ -387,7 +387,7 @@
     "password_error_wrong": "Password errata!",
     "password_and_security": "Password e sicurezza",
     "2fa_recovery_codes": "Codici di Recupero",
-    "2fa_recovery_codes_desc": "Questi sono i tuoi codici di recupero. Se perdi l'accesso al tuo autenticatore, puoi usare questi codici. Scaricali e tienili al sicuro.",
+    "2fa_recovery_codes_desc": "These are your recovery codes. If you lose access to your authenticator, you may use these codes instead. Download them and keep them somewhere safe.",
     "2fa_recovery_codes_regenerate": "Rigenera Codici",
     "2fa": "Autenticazione a Due Fattori",
     "enable_2fa": "Abilita l'Autenticazione a Due Fattori",
@@ -405,7 +405,7 @@
     "2fa_enter_code": "Inserisci un Codice di Autenticazione",
     "sso_only_warning": "Solo per Account Social!",
     "sso_only_warning_desc": "Non è impostata nessuna mail o password e non potrai accedere senza un account social. Raccomandiamo di impostare mail e password!",
-    "signable_only": "This feature is only available for users with an email and password set!",
+    "signable_only": "Questa funzione è disponibile solo per gli utenti che hanno impostato email e password!",
     "private_profile_notice": "Questo profilo è privato 0.o",
     "follow_with_notifs": "Segui e ricevi le notifiche",
     "support_user": "Supporta Utente",
@@ -439,6 +439,9 @@
     "unique_name_desc": "Un nome unico per il tuo profilo che permetta agli altri di menzionarti.",
     "display_name": "Nickname",
     "email": "Email",
+    "pending_email_alert": "For the new email address to be fully changed, you need to verify it. Check your inbox for the verification link.",
+    "verify_email_fail": "Couldn't verify email. The verification link might have expired.",
+    "sso_fail": "Something went wrong, the SSO token might've expired. Try again later.",
     "accounts_desc": "Connetti gli account dai servizi supportati per accedere con questi ultimi.",
     "cannot_unlink_reason": "Per scollegare questo account devi impostare una email e una password oppure collegare un servizio differente.",
     "linked_time_ago": "Collegato {time_ago}",
@@ -759,5 +762,7 @@
     "version_type": "Tipo di Versione",
     "version_release": "Rilascio",
     "version_beta": "Beta",
-    "version_alpha": "Alfa"
+    "version_alpha": "Alfa",
+    "hide_from_game_sdk": "Hide mod from game SDK",
+    "hide_from_game_sdk_desc": "Hides the mod from appearing on games if for whatever reason it shouldn't appear there."
 }

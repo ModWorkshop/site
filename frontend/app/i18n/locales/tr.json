@@ -387,7 +387,7 @@
     "password_error_wrong": "Yanlış şifre!",
     "password_and_security": "Şifre ve Güvenlik",
     "2fa_recovery_codes": "Kurtarma Kodları",
-    "2fa_recovery_codes_desc": "Bunlar senin kurtarma kodlarındır. Eğer doğrulama yöneticine erişimini kaybedersen bunları kullanabilirsin. Bunları indir ve güvende tut.",
+    "2fa_recovery_codes_desc": "These are your recovery codes. If you lose access to your authenticator, you may use these codes instead. Download them and keep them somewhere safe.",
     "2fa_recovery_codes_regenerate": "Kodları Yeniden Oluştur",
     "2fa": "İki Aşamalı Kimlik Doğrulama",
     "enable_2fa": "İki Aşamalı Kimlik Doğrulamayı Etkinleştir",
@@ -439,6 +439,9 @@
     "unique_name_desc": "Profiliniz  ve insanların sizden bahsetmesini sağlamak için benzersiz bir ad.",
     "display_name": "Gözüken İsim",
     "email": "E-Posta",
+    "pending_email_alert": "For the new email address to be fully changed, you need to verify it. Check your inbox for the verification link.",
+    "verify_email_fail": "Couldn't verify email. The verification link might have expired.",
+    "sso_fail": "Something went wrong, the SSO token might've expired. Try again later.",
     "accounts_desc": "Giriş yapmak için önce desteklenen servislerin hesaplarını bağlaman gerekiyor.",
     "cannot_unlink_reason": "Bu hesabın bağlantısını kaldırmak için önce e-postanı ve şifreni belirlemen veya farklı bir servisi bağlaman gerekiyor.",
     "linked_time_ago": "{time_ago} Bağlandı",
@@ -759,5 +762,7 @@
     "version_type": "Sürüm Türü",
     "version_release": "Kararlı Sürüm",
     "version_beta": "Beta",
-    "version_alpha": "Alpha"
+    "version_alpha": "Alpha",
+    "hide_from_game_sdk": "Hide mod from game SDK",
+    "hide_from_game_sdk_desc": "Hides the mod from appearing on games if for whatever reason it shouldn't appear there."
 }
