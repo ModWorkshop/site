@@ -387,7 +387,7 @@
     "password_error_wrong": "Yanlış şifre!",
     "password_and_security": "Şifre ve Güvenlik",
     "2fa_recovery_codes": "Kurtarma Kodları",
-    "2fa_recovery_codes_desc": "Bunlar senin kurtarma kodlarındır. Eğer doğrulama yöneticine erişimini kaybedersen bunları kullanabilirsin. Bunları indir ve güvende tut.",
+    "2fa_recovery_codes_desc": "These are your recovery codes. If you lose access to your authenticator, you may use these codes instead. Download them and keep them somewhere safe.",
     "2fa_recovery_codes_regenerate": "Kodları Yeniden Oluştur",
     "2fa": "İki Aşamalı Kimlik Doğrulama",
     "enable_2fa": "İki Aşamalı Kimlik Doğrulamayı Etkinleştir",
