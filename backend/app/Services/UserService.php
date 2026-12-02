@@ -47,7 +47,7 @@ class UserService {
 
         $query = $val['query'] ?? '';
 
-        $sort = null;
+        $sort = [];
         if (empty($query)) {
             $sort = ['id:asc'];
         }

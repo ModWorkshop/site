@@ -68,7 +68,7 @@ class ModService {
 
         // Sorting
         $sortBy = Arr::get($val, 'sort', 'bumped_at');
-        $sort = null;
+        $sort = [];
         if (isset(self::SORT_OPTIONS[$sortBy]) || $sortBy == 'hot_score') {
             if ($sortBy === 'name') {
                 $sort = ['name:asc'];
