@@ -44,9 +44,9 @@ const { public: config } = useRuntimeConfig();
 const logo = computed(() => store.theme === 'light' ? 'mws_logo_black.svg' : 'mws_logo_white.svg');
 
 useHeadSafe({
-	// titleTemplate: (titleChunk) => {
-	// 	return titleChunk ? `${titleChunk} - ModWorkshop` : 'ModWorkshop';
-	// },
+	titleTemplate: (titleChunk) => {
+		return titleChunk ? `${titleChunk} | ModWorkshop` : 'ModWorkshop';
+	},
 	htmlAttrs: {
 		class: computed(() => `${store.theme} ${store.colorScheme}-scheme`),
 		lang: locale.value ?? 'en'
