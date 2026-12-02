@@ -49,6 +49,12 @@
 </template>
 
 <script setup lang="ts">
+useHead({
+	titleTemplate: () => {
+		return 'ModWorkshop';
+	}
+});
+
 import { useStore } from '~/store';
 
 const { user, games } = storeToRefs(useStore());
