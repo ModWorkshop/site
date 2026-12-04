@@ -37,7 +37,7 @@ export default defineNuxtConfig({
 			siteUrl: '',
 			storageUrl: '',
 			hcaptchaSiteKey: '',
-			version: '3.8.3',
+			version: '3.8.4',
 			presignedUpload: false,
 			commitHash: ''
 		},
