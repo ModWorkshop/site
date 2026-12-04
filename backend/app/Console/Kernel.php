@@ -43,7 +43,7 @@ class Kernel extends ConsoleKernel
         $schedule->job(new RemoveExpiredRequests)->everyTwoHours();
         $schedule->job(new DeleteLoosePendingFiles)->everyThreeMinutes();
         $schedule->job(new SetUsersNeedsApprovalToFalse)->everySixHours();
-        $schedule->job(new ScanSomeFilesArchivePaths)->everyFifteenMinutes();
+        $schedule->job(new ScanSomeFilesArchivePaths)->everySixHours();
         $schedule->job(new CheckHighlightedModsStatus)->everyFiveMinutes();
 
         $schedule->command('sitemap:generate')->everyTwoHours();
