@@ -292,13 +292,14 @@ class User extends Model implements
 
     public function blockedByMe(): HasOne
     {
-        return $this->hasOne(BlockedUser::class, 'block_user_id')->where('user_id', Auth::user()->id);
+        return $this->hasOne(BlockedUser::class, 'block_user_id')
+            ->where('user_id', Auth::user()?->id);
     }
 
     public function blockedMe(): HasOne
     {
         return $this->hasOne(BlockedUser::class)
-            ->where('block_user_id', Auth::user()->id)
+            ->where('block_user_id', Auth::user()?->id)
             ->where('silent', false);
     }
 
