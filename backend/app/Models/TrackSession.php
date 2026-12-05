@@ -39,7 +39,7 @@ class TrackSession extends Model
     public static function userCount() {
         return Cache::remember('user-count', 60,
             fn() => TrackSession::whereNotNull('user_id')
-                ->where('updated_at', '>', Carbon::now()->subMinutes(15))
+                ->where('updated_at', '>', Carbon::now()->subMinutes(5))
                 ->count()
         );
     }
@@ -47,7 +47,7 @@ class TrackSession extends Model
     public static function guestCount() {
         return Cache::remember('guest-count', 60,
             fn() => TrackSession::whereNull('user_id')
-                ->where('updated_at', '>', Carbon::now()->subMinutes(15))
+                ->where('updated_at', '>', Carbon::now()->subMinutes(5))
                 ->count()
         );
     }
