@@ -532,6 +532,11 @@ class User extends Model implements
         return $this->hasOne(Supporter::class)->orderByRaw('expired ASC, expire_date DESC NULLS FIRST')->without('user');
     }
 
+    public function ban(): HasOne
+    {
+        return $this->hasOne(Ban::class)->active();
+    }
+
     public function socialLogins(): HasMany
     {
         return $this->hasMany(SocialLogin::class);
