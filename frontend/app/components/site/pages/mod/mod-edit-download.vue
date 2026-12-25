@@ -5,7 +5,7 @@
 				<input
 					:checked="(download.id === mod.download_id && mod.download_type == 'file') ? true : undefined"
 					type="radio"
-					:disabled="!download.size"
+					:disabled="download.size !== undefined && !download.size"
 					@change="$emit('setPrimaryDownload', type, download)"
 				>
 			</m-flex>
