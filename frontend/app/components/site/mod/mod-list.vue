@@ -170,20 +170,24 @@ const currentCategory = computed(() => props.categories?.find(cat => cat.id === 
 const pages = ref(0);
 
 if (props.setMeta && props.game) {
-	let desc: string;
-	let title: string;
+	const title = computed(() => {
+		if (!props.game) return '';
+		if (currentCategory.value) {
+			return $t('game_category_mods', { game: props.game.name, category: currentCategory.value.name });
+		} else {
+			return $t('game_mods', { game: props.game.name });
+		}
+	});
 
-	if (currentCategory.value) {
-		title = $t('game_category_mods', { game: props.game.name, category: currentCategory.value.name });
-	} else {
-		title = $t('game_mods', { game: props.game.name });
-	}
+	const desc = computed(() => {
+		if (!props.game) return '';
 
-	if (currentCategory.value) {
-		desc = `Browse ${selectedGame.value.name} ${currentCategory.value.name} mods. Find a big variety of mods to customize ${selectedGame.value.name} on ModWorkshop!`;
-	} else {
-		desc = `Browse ${shortStat(selectedGame.value.mods_count!)} ${selectedGame.value.name} mods. Find a big variety of mods to customize ${selectedGame.value.name} on ModWorkshop!`;
-	}
+		if (currentCategory.value) {
+			return `Browse ${selectedGame.value.name} ${currentCategory.value.name} mods. Find a big variety of mods to customize ${selectedGame.value.name} on ModWorkshop!`;
+		} else {
+			return `Browse ${shortStat(selectedGame.value.mods_count!)} ${selectedGame.value.name} mods. Find a big variety of mods to customize ${selectedGame.value.name} on ModWorkshop!`;
+		}
+	});
 
 	useSeoMeta({
 		ogSiteName: `ModWorkshop - ${selectedGame.value.name}`,
