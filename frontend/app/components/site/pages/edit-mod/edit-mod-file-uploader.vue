@@ -208,8 +208,6 @@ watch(changeFile, () => {
 function uploadFileIntoModal(files: FileList | null) {
 	if (!files) return;
 
-	createNewFile();
-
 	changeFile.value = files[0];
 }
 
