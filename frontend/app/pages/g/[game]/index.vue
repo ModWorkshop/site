@@ -8,6 +8,7 @@
 			side-filters
 			:initial-mods="mods"
 			:categories="game.categories"
+			set-meta
 			query
 			:game="game"
 		>
