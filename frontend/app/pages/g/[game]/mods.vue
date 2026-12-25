@@ -4,6 +4,7 @@
 		:game="game"
 		:url="`games/${game.id}/mods`"
 		side-filters
+		set-meta
 		query
 		:default-sort-by="user?.extra?.game_default_mods_sort"
 	/>

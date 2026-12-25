@@ -130,6 +130,7 @@ const props = withDefaults(defineProps<{
 	params?: object;
 	categories?: Category[];
 	initialMods?: Paginator<Mod>;
+	setMeta?: boolean;
 }>(), {
 	limit: 20,
 	url: 'mods',
@@ -164,7 +165,36 @@ const sortByPopularity = computed(() => sortBy.value === 'daily_score' || sortBy
 const sortByOtherOptions = { best_match: true, random: true, likes: true, downloads: true, views: true, name: true };
 const sortByOther = computed(() => sortByOtherOptions[sortBy.value] === true);
 
+const currentCategory = computed(() => props.categories?.find(cat => cat.id === parseInt(selectedCategory.value)));
+
 const pages = ref(0);
+
+if (props.setMeta && props.game) {
+	let desc: string;
+	let title: string;
+
+	if (currentCategory.value) {
+		title = $t('game_category_mods', { game: props.game.name, category: currentCategory.value.name });
+	} else {
+		title = $t('game_mods', { game: props.game.name });
+	}
+
+	if (currentCategory.value) {
+		desc = `Browse ${selectedGame.value.name} ${currentCategory.value.name} mods. Find a big variety of mods to customize ${selectedGame.value.name} on ModWorkshop!`;
+	} else {
+		desc = `Browse ${shortStat(selectedGame.value.mods_count!)} ${selectedGame.value.name} mods. Find a big variety of mods to customize ${selectedGame.value.name} on ModWorkshop!`;
+	}
+
+	useSeoMeta({
+		ogSiteName: `ModWorkshop - ${selectedGame.value.name}`,
+		title,
+		ogTitle: `${selectedGame.value.name}`,
+		description: desc,
+		ogDescription: desc,
+		ogImage: selectedGame.value ? `games/images/${selectedGame.value.thumbnail}` : undefined,
+		twitterCard: 'summary'
+	});
+}
 
 const fetchPage = computed({ // Ensure that any change to this computed value is reflected in the page ref
 	get() {

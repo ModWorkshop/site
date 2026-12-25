@@ -1,7 +1,7 @@
 <template>
 	<div v-if="store.maintenanceMode && !store.hasPermission('admin')">
 		<m-flex column class="items-center justify-center h-screen m-auto" >
-			<m-img alt="logo" :src="logo" width="128" height="128" is-asset/>
+			<m-img alt="ModWorkshop" title="ModWorkshop" :src="logo" width="128" height="128" is-asset/>
 			<h1 >{{ $t('maintenance_mode') }}</h1>
 			<h2 >{{ $t('maintenance_mode_desc') }}</h2>
 		</m-flex>
