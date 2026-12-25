@@ -5,6 +5,7 @@
 		:url="`games/${game.id}/mods`"
 		side-filters
 		set-meta
+		:categories="game.categories"
 		query
 		:default-sort-by="user?.extra?.game_default_mods_sort"
 	/>
