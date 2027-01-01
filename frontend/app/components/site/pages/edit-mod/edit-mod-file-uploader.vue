@@ -206,7 +206,9 @@ watch(changeFile, () => {
 });
 
 function uploadFileIntoModal(files: FileList | null) {
-	if (!files) return;
+	if (!files || showEditFile.value) return;
+
+	createNewFile();
 
 	changeFile.value = files[0];
 }
