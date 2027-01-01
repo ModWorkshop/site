@@ -1,5 +1,8 @@
 #!/bin/sh
 
+# Disable core dumps
+ulimit -c 0
+
 echo "Running scribe generate"
 php artisan scribe:generate
 
