@@ -27,11 +27,11 @@
 			<m-tab v-if="mod.license" name="license" :title="$t('license')">
 				<md-content allow-anchors :text="mod.license" :parser-version="mod.parser_version"/>
 			</m-tab>
-			<m-tab v-if="dependencies.length || instructions" name="instructions" :title="$t('instructions_tab')" gap="3">
+			<m-tab v-if="dependencies.length || mod.instructions" name="instructions" :title="$t('instructions_tab')" gap="3">
 				<m-flex column>
-					<div v-if="instructions" >
+					<div v-if="mod.instructions" >
 						<h2>{{ $t('instructions') }}</h2>
-						<md-content class="mb-3" allow-anchors :text="instructions" :parser-version="mod.parser_version"/>
+						<md-content class="mb-3" allow-anchors :text="mod.instructions" :parser-version="mod.parser_version"/>
 					</div>
 					<div v-if="dependencies.length" class="flex-1">
 						<h2>{{ $t('dependencies') }}</h2>
@@ -64,8 +64,6 @@ const dependencies = computed(() => {
 
 	return combinedDeps.sort((a, b) => a.order === b.order ? a.id - b.id : a.order - b.order);
 });
-
-const instructions = computed(() => (props.mod.instructs_template ? props.mod.instructs_template.instructions + '\n\n' : '') + props.mod.instructions);
 
 const imageIndex = ref(0);
 const galleryVisible = ref(false);

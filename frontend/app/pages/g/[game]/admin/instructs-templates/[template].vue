@@ -9,7 +9,7 @@
 		<m-input v-model="template.name" :label="$t('name')"/>
 		<md-editor v-model="template.instructions" :label="$t('instructions')"/>
 		<m-input v-model="template.localized" type="checkbox" :label="$t('localized')"/>
-		<edit-mod-edit-dependencies v-if="template.id" v-model="template" url="instructs-templates"/>
+		<edit-mod-edit-dependencies v-if="template.id" v-model:dependencies="template.dependencies!" v-model="template" url="instructs-templates"/>
 	</simple-resource-form>
 </template>
 
@@ -29,6 +29,7 @@ const { data: template } = await useEditResource<InstructsTemplate>('template', 
 	name: '',
 	instructions: '',
 	localized: false,
+	dependencies: [],
 	game_id: props.game.id
 });
 </script>

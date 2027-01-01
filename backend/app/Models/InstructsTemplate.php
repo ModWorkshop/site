@@ -51,11 +51,13 @@ class InstructsTemplate extends Model
     /**
      * Depenencies of the mod for the instructions
      *
-     * @return HasMany
+     * @return MorphMany
      */
     public function dependencies() : MorphMany
     {
-        return $this->morphMany(Dependency::class, 'dependable');
+        return $this->morphMany(Dependency::class, 'dependable')->with([
+            'mod' => fn($q) => $q->without(['game'])
+        ]);
     }
 
     public function game(): BelongsTo

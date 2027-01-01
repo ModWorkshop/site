@@ -106,6 +106,7 @@ export interface Mod {
 	short_desc: string;
 	changelog: string;
 	license: string;
+	custom_instructions: string;
 	instructions: string;
 	depends_on?: unknown;
 	visibility: 'public' | 'private' | 'unlisted';

@@ -28,7 +28,7 @@ class ModUpsertRequest extends FormRequest
             'desc' => 'string|min_strict:3|max:40000',
             'license' => 'string|spam_check|nullable|max:40000',
             'changelog' => 'string|spam_check|nullable|max:40000',
-            'instructions' => 'string|spam_check|nullable|max:40000',
+            'custom_instructions' => 'string|spam_check|nullable|max:40000',
             'ai_disclosure' => 'string|spam_check|nullable|max:1000',
             'short_desc' => 'string|spam_check|nullable|max:250',
             'donation' => 'string|nullable|max:100',

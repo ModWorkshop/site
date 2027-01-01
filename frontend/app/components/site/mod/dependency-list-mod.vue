@@ -1,5 +1,5 @@
 <template>
-	<m-content-block v-if="url" gap="2" :column="false" alt-background class="cursor-pointer" @click="clickUrl">
+	<m-content-block v-if="url" gap="2" :column="false" alt-background class="cursor-pointer items-center" @click="clickUrl">
 		<NuxtLink :to="url">
 			<mod-thumbnail :thumbnail="dep.mod?.thumbnail" style="height: 48px;"/>
 		</NuxtLink>
