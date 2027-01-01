@@ -55,8 +55,6 @@
     "api": "API",
     "search_mods": "Modを検索",
     "search_mods_other_games": "Other Games Mods",
-    "game_mods": "{game} Mods",
-    "game_category_mods": "{game} {category} Mods",
     "search_mods_game": "{0}件のMod",
     "search_users": "ユーザーを検索",
     "search_games": "Search Games",
