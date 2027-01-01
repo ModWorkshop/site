@@ -55,6 +55,8 @@
     "api": "API",
     "search_mods": "모드 검색",
     "search_mods_other_games": "다른 게임 모드들",
+    "game_mods": "{game} Mods",
+    "game_category_mods": "{game} {category} Mods",
     "search_mods_game": "{0} 모드",
     "search_users": "사용자 검색",
     "search_games": "게임 검색",
