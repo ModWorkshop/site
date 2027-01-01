@@ -1,5 +1,5 @@
 <template>
-	<m-input :id="labelId" :required="required">
+	<m-input :id="labelId" :required="required" @dragover.prevent="" @drop.prevent="onDragDrop">
 		<template #label>
 			<slot name="label"/>
 		</template>
@@ -101,6 +101,12 @@ function onChange() {
 
 	fileRef.value = file;
 	modelValue.value = file;
+}
+
+function onDragDrop(e: DragEvent) {
+	if (e.dataTransfer) {
+		modelValue.value = e.dataTransfer.files[0];
+	}
 }
 </script>
 
