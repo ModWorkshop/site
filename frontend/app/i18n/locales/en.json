@@ -9,6 +9,7 @@
     "edit_mod": "Edit Mod",
     "error": "Error",
     "last_updated": "Last Updated",
+	"sort_last_updated": "Last Updated",
     "by_user_time_ago": "{time} by {user}",
     "updated_by_user_time_ago": "Updated {time} by {user}",
 	"file_id": "File ID",

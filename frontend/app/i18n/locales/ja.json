@@ -9,6 +9,7 @@
     "edit_mod": "Modを編集",
     "error": "エラー",
     "last_updated": "最終更新順",
+    "sort_last_updated": "最終更新順",
     "by_user_time_ago": "{time} に {user} が更新",
     "updated_by_user_time_ago": "Updated {time} by {user}",
     "file_id": "File ID",
