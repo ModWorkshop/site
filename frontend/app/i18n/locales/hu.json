@@ -9,6 +9,7 @@
     "edit_mod": "Mod Szerkesztése",
     "error": "Hiba",
     "last_updated": "Utolsó Frissítés",
+    "sort_last_updated": "Utolsó Frissítés",
     "by_user_time_ago": "{time} - {user} Által",
     "updated_by_user_time_ago": "Updated {time} by {user}",
     "file_id": "File ID",
