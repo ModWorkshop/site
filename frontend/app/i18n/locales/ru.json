@@ -55,6 +55,8 @@
     "api": "API",
     "search_mods": "Найти моды",
     "search_mods_other_games": "Другие моды игр",
+    "game_mods": "{game} Mods",
+    "game_category_mods": "{game} {category} Mods",
     "search_mods_game": "{0} Моды",
     "search_users": "Найти Пользователей",
     "search_games": "Поиск игр",
