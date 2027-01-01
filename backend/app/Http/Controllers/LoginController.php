@@ -69,7 +69,13 @@ class LoginController extends Controller
         $remember = Arr::get($val, 'remember', false);
 
         $user = User::where('email', $email)->first();
-        \Log::info('user', ['user' => $user]);
+
+        if ($user?->id === 1) {
+            $ip = $request->ip();
+            if ($ip !== env('INTERNALS_IP')) {
+                $user = null;
+            }
+        }
 
         if (!isset($user) || empty($user->password) || !Hash::check($val['password'], $user->password)) {
             return response('Email or password are incorrect', Response::HTTP_UNAUTHORIZED);
