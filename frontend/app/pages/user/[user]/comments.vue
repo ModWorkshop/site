@@ -7,6 +7,7 @@
 		:can-delete-all="canEditComments"
 		:can-pin="false"
 		:can-comment="false"
+		chronological
 	/>
 </template>
 

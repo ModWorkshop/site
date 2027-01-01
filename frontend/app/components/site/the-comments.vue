@@ -117,12 +117,14 @@ const props = withDefaults(defineProps<{
 	cannotCommentReason?: string;
 	canDeleteAll?: boolean;
 	showPins?: boolean;
+	chronological?: boolean;
 }>(), {
 	resourceName: 'comments',
 	lazy: false,
 	showButtons: true,
 	showPins: true,
-	canEditResource: false
+	canEditResource: false,
+	chronological: false
 });
 
 defineEmits<{
@@ -325,7 +327,11 @@ async function postComment() {
 			replyingComment.value.replies ??= [];
 			replyingComment.value.replies.push(comment);
 		} else if (comments.value) {
-			comments.value.data.unshift(comment);
+			if (props.chronological) {
+				comments.value.data.unshift(comment);
+			} else {
+				comments.value.data.push(comment);
+			}
 		}
 		commentContent.value = '';
 		posting.value = false;
@@ -348,7 +354,6 @@ async function editComment() {
 		setCommentDialog(false);
 	} catch (error) {
 		commentContent.value = content; // We failed, let's not eat the user's draft
-		// Notification.error('Failed to edit the comment');
 		showError(error);
 		console.log(error);
 	}
