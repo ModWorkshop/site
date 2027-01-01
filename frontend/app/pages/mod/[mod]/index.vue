@@ -67,6 +67,7 @@
 			:get-special-tag="commentSpecialTag"
 			:can-comment="canComment"
 			:cannot-comment-reason="cannotCommentReason"
+			chronological
 		/>
 	</m-flex>
 </template>
