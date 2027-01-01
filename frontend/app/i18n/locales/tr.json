@@ -9,6 +9,7 @@
     "edit_mod": "Modu Düzenle",
     "error": "Hata",
     "last_updated": "En Son Güncellenen",
+    "sort_last_updated": "En Son Güncellenen",
     "by_user_time_ago": "{user} tarafından {time} tarihinde",
     "updated_by_user_time_ago": "{time} tarihinde {user} tarafından değiştirildi",
     "file_id": "Dosya Kimliği",
