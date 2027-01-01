@@ -61,9 +61,10 @@ class InstallMWS extends Command
         $oldUser = User::find(1);
         if ($force || !isset($oldUser) || $this->confirm('Super-user already exists, do you wish to override it?')) {
             $this->info('In order to access the super-admin account you will need to provide an email address and password.');
-            $email = $auto ? env('ADMIN_EMAIL') : $this->ask('Email Address:');
-            $password = $auto ? env('ADMIN_PASSWORD') : $this->secret('Password:');
+            $email = $auto ? env('ADMIN_EMAIL') : $this->ask('Email Address:') ?? env('ADMIN_EMAIL');
+            $password = $auto ? env('ADMIN_PASSWORD') : $this->secret('Password:') ?? env('ADMIN_PASSWORD');
             $oldUser?->delete(); # Make sure old admin account is deleted
+
             User::forceCreate([
                 'id' => 1,
                 'name' => 'ModWorkshop',
