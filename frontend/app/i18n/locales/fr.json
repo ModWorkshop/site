@@ -55,6 +55,8 @@
     "return_to_top": "Retourner au début",
     "api": "API",
     "search_mods": "Rechercher Dans Mods",
+    "game_mods": "{game} Mods",
+    "game_category_mods": "{game} {category} Mods",
     "search_mods_other_games": "Other Games Mods",
     "search_mods_game": "{0} Mods",
     "search_users": "Rechercher Des Utilisateurs",
