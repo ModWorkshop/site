@@ -9,6 +9,7 @@
     "edit_mod": "Éditer le Mod",
     "error": "Erreur",
     "last_updated": "Dernière Mise-à-jour",
+    "sort_last_updated": "Dernière Mise-à-jour",
     "by_user_time_ago": "{time} par {user}",
     "updated_by_user_time_ago": "Updated {time} by {user}",
     "file_id": "File ID",

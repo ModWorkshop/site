@@ -9,6 +9,7 @@
     "edit_mod": "Ubah Mod",
     "error": "Kesalahan",
     "last_updated": "Terakhir Diperbarui",
+    "sort_last_updated": "Terakhir Diperbarui",
     "by_user_time_ago": "{time} oleh {user}",
     "updated_by_user_time_ago": "Updated {time} by {user}",
     "file_id": "File ID",
