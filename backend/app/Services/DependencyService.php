@@ -2,13 +2,17 @@
 namespace App\Services;
 
 use App\Models\Dependency;
+use App\Models\Mod;
+use App\Models\Model;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Database\Query\Builder;
 use Illuminate\Http\Request;
 
 class DependencyService {
     /**
      * Adds a dependency to a mod or instructions template
      */
-    public static function store(Request $request, $dependable)
+    public static function store(Request $request, Model $dependable, MorphMany $dependencies)
     {
         $val = $request->validate([
             'name' => 'string|exclude_with:mod_id|required_without:mod_id|min:3|max:150',
@@ -20,17 +24,21 @@ class DependencyService {
 
         $dependency = null;
         if (isset($val['mod_id'])) {
-            if (!$dependable->dependencies()->where('mod_id', $val['mod_id'])->exists()) {
+            if (!$dependencies->where('mod_id', $val['mod_id'])->exists()) {
                 $val['offsite'] = false;
-                $dependency = $dependable->dependencies()->create($val);
+                $dependency = $dependencies->create($val);
             }
         } else {
             $val['offsite'] = true;
-            $dependency = $dependable->dependencies()->create($val);
+            $dependency = $dependencies->create($val);
+        }
+
+        if ($dependable instanceof Mod && $dependable->id === $val['mod_id']) {
+            abort(403, 'Invalid mod chosen. The mod itself cannot be a dependency!');
         }
 
         if (!isset($dependency)) {
-            abort(409, 'already exists');
+            abort(409, 'Dependency already exists');
         }
 
         $dependency->loadMissing('mod');
@@ -41,9 +49,10 @@ class DependencyService {
     /**
      * Updates dependency data
      */
-    public static function update(Request $request, $dependable, Dependency $dependency)
+    public static function update(Request $request, Model $dependable, MorphMany $dependencies, Dependency $dependency)
     {
         $val = null;
+
         if ($dependency->offsite) {
             $val = $request->validate([
                 'name' => 'string|min_strict:3|max:150',
@@ -59,6 +68,14 @@ class DependencyService {
             ]);
         }
 
+        if ($dependable instanceof Mod && $dependable->id === $val['mod_id']) {
+            abort(403, 'Invalid mod chosen. The mod itself cannot be a dependency!');
+        }
+
+        if ($dependencies->where('id', '!=', $dependency->id)->where('mod_id', $val['mod_id'])->exists()) {
+            abort(409, 'Dependency already exists');
+        }
+
         $dependency->update($val);
         $dependency->load('mod');
 
@@ -68,7 +85,7 @@ class DependencyService {
     /**
      * Deletes the dependency
      */
-    public static function destroy(Request $request, $dependable, Dependency $dependency)
+    public static function destroy(Request $request, Model $dependable, MorphMany $dependencies, Dependency $dependency)
     {
         $dependency->delete();
     }

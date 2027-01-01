@@ -12,8 +12,8 @@
 			<th>{{ $t('actions') }}</th>
 		</template>
 		<template #body>
-			<template v-if="dependencies.length">
-				<tr v-for="dep in dependencies" :key="dep.id">
+			<template v-if="deps.length">
+				<tr v-for="dep in deps" :key="dep.id">
 					<td v-if="dep.mod">{{ dep.mod.name }}</td>
 					<td v-else>{{ dep.name }}</td>
 					<td v-if="dep.mod"><NuxtLink :to="`/mod/${dep.mod.id}`">{{ $t('mod_page') }}</NuxtLink></td>
@@ -43,20 +43,20 @@ import { remove } from '@antfu/utils';
 import type { Dependency, Mod } from '~/types/models';
 import clone from 'rfdc/default';
 
-const props = defineProps<{
+const { dependencies = [], url, paused } = defineProps<{
 	url: string;
 	paused?: boolean;
+	dependencies?: Dependency[];
 }>();
+
+const deps = ref(clone(dependencies));
 
 const showAddModModal = ref(false);
 const showError = useQuickErrorToast();
 
 const dependable = defineModel<{
 	id: number;
-	dependencies?: Dependency[];
 }>({ required: true });
-
-const dependencies = computed(() => dependable.value.dependencies ?? []);
 
 const depTemplate: Dependency = {
 	id: -1,
@@ -80,12 +80,12 @@ const currentDep = ref<Dependency>();
 const currentDepIndex = ref<number>();
 const selectedMod = ref<Mod>();
 
-watch(() => props.paused, async val => {
+watch(() => paused, async val => {
 	if (!val) {
-		for (const dep of dependencies.value) {
+		for (const dep of deps.value) {
 			if (!dep.id) {
 				try {
-					const newDep = await postRequest<Dependency>(`${props.url}/${dependable.value.id}/dependencies`, dep);
+					const newDep = await postRequest<Dependency>(`${url}/${dependable.value.id}/dependencies`, dep);
 					Object.assign(dep, newDep);
 				} catch (error) {
 					showError(error);
@@ -109,7 +109,7 @@ function editDep(dep) {
 	currentDep.value = clone(dep);
 	selectedMod.value = dep.mod;
 	showAddModModal.value = true;
-	currentDepIndex.value = dependencies.value.indexOf(dep);
+	currentDepIndex.value = deps.value.indexOf(dep);
 }
 
 async function addDependency(onError) {
@@ -120,19 +120,19 @@ async function addDependency(onError) {
 	}
 	try {
 		if (dep.id === -1) {
-			if (props.paused) {
+			if (paused) {
 				currentDep.value!.id = 0;
-				dependencies.value.push(currentDep.value!);
+				deps.value.push(currentDep.value!);
 			} else {
-				const dep = await postRequest<Dependency>(`${props.url}/${dependable.value.id}/dependencies`, currentDep.value);
-				dependencies.value.push(dep);
+				const dep = await postRequest<Dependency>(`${url}/${dependable.value.id}/dependencies`, currentDep.value);
+				deps.value.push(dep);
 			}
 		} else if (dep.id) {
-			dep = await patchRequest<Dependency>(`${props.url}/${dependable.value.id}/dependencies/${currentDep.value!.id}`, currentDep.value);
+			dep = await patchRequest<Dependency>(`${url}/${dependable.value.id}/dependencies/${currentDep.value!.id}`, currentDep.value);
 		}
 
 		if (currentDepIndex.value !== undefined && currentDepIndex.value !== -1) {
-			Object.assign(dependencies.value[currentDepIndex.value], dep);
+			Object.assign(deps.value[currentDepIndex.value], dep);
 		}
 
 		showAddModModal.value = false;
@@ -146,9 +146,9 @@ async function addDependency(onError) {
 async function deleteDep(dep) {
 	try {
 		if (dep.id) {
-			await deleteRequest(`${props.url}/${dependable.value.id}/dependencies/${dep.id}`);
+			await deleteRequest(`${url}/${dependable.value.id}/dependencies/${dep.id}`);
 		}
-		remove(dependencies.value, dep);
+		remove(deps.value, dep);
 		showAddModModal.value = false;
 	} catch (error) {
 		showError(error);

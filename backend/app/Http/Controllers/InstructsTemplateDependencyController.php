@@ -18,30 +18,40 @@ class InstructsTemplateDependencyController extends Controller
     }
 
     /**
+     * Returns template dependencies
+     *
+     * @authenticated
+     */
+    public function index(Request $request, InstructsTemplate $insrtuctsTemplate)
+    {
+        return $insrtuctsTemplate->dependencies;
+    }
+
+    /**
      * Create an instructions template dependency
      */
     public function store(Request $request, InstructsTemplate $instructsTemplate)
     {
-        return DependencyService::store($request, $instructsTemplate);
+        return DependencyService::store($request, $instructsTemplate, $instructsTemplate->dependencies());
     }
 
     /**
      * Update an instructions template dependency
-     * 
+     *
      * @authenticated
      */
     public function update(Request $request, InstructsTemplate $instructsTemplate, Dependency $dependency)
     {
-        return DependencyService::update($request, $instructsTemplate, $dependency);
+        return DependencyService::update($request, $instructsTemplate, $instructsTemplate->dependencies(), $dependency);
     }
 
     /**
      * Delete an instructions template dependency
-     * 
+     *
      * @authenticated
      */
     public function destroy(Request $request, InstructsTemplate $instructsTemplate, Dependency $dependency)
     {
-        return DependencyService::destroy($request, $instructsTemplate, $dependency);
+        return DependencyService::destroy($request, $dependency, $instructsTemplate->dependencies(), $dependency);
     }
 }

@@ -7,12 +7,17 @@
 		clearable
 		null-clear
 	/>
-	<md-editor v-model="mod.instructions" :label="$t('instructions')" rows="12"/>
-	<edit-mod-edit-dependencies v-model="initialMod" :paused="!mod.id" url="mods"/>
+	<md-editor v-model="mod.custom_instructions" :label="$t('instructions')" rows="12"/>
+	<edit-mod-edit-dependencies v-model="initialMod" :dependencies="deps" :paused="!mod.id" url="mods"/>
 </template>
 
 <script setup lang="ts">
-import type { Mod } from '~/types/models';
+import type { Dependency, Mod } from '~/types/models';
 const mod = defineModel<Mod>({ required: true });
 const initialMod = defineModel<Mod>('initial-mod', { required: true });
+const { data: deps } = await useFetchData<Dependency[]>(`mods/${mod.value.id}/dependencies`, {
+	query: {
+		custom_only: true
+	}
+});
 </script>

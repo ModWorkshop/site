@@ -176,7 +176,7 @@ class ModController extends Controller
             'donation',
             'license',
             'changelog',
-            'instructions',
+            'custom_instructions',
             'custom_version',
             'custom_mod_type',
         );
@@ -250,7 +250,7 @@ class ModController extends Controller
             if ((isset($val['desc']) && $val['desc'] != $mod->desc)
                 || (isset($val['license']) && $val['license'] != $mod->license)
                 || (isset($val['changelog']) && $val['changelog'] != $mod->changelog)
-                || (isset($val['instructions']) && $val['instructions'] != $mod->instructions)
+                || (isset($val['custom_instructions']) && $val['custom_instructions'] != $mod->custom_instructions)
             ) {
                 $mod->parser_version = 2;
             }

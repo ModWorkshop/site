@@ -24,7 +24,15 @@ class ModDependencyController extends Controller
      */
     public function index(Request $request, Mod $mod)
     {
-        return DependencyService::index($request, $mod);
+        $val = $request->validate([
+            'custom_only' => 'boolean', // Only depdendencies that are defined in the mod, not including the ones in chosen template
+        ]);
+
+        if ($val['custom_only']) {
+            return $mod->customDependencies;
+        } else {
+            return $mod->dependencies;
+        }
     }
 
     /**
@@ -34,7 +42,7 @@ class ModDependencyController extends Controller
      */
     public function store(Request $request, Mod $mod)
     {
-        return DependencyService::store($request, $mod);
+        return DependencyService::store($request, $mod, $mod->customDependencies());
     }
 
     /**
@@ -44,7 +52,7 @@ class ModDependencyController extends Controller
      */
     public function update(Request $request, Mod $mod, Dependency $dependency)
     {
-        return DependencyService::update($request, $mod, $dependency);
+        return DependencyService::update($request, $mod, $mod->customDependencies(), $dependency);
     }
 
     /**
@@ -54,6 +62,6 @@ class ModDependencyController extends Controller
      */
     public function destroy(Request $request, Mod $mod, Dependency $dependency)
     {
-        return DependencyService::destroy($request, $mod, $dependency);
+        return DependencyService::destroy($request, $mod, $mod->customDependencies(), $dependency);
     }
 }

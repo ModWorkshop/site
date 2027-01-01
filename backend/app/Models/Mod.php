@@ -7,6 +7,7 @@ use App\Services\Utils;
 use App\Traits\RelationsListener;
 use App\Traits\Reportable;
 use App\Traits\Subscribable;
+use Arr;
 use Auth;
 use Carbon\Carbon;
 use Database\Factories\ModFactory;
@@ -369,15 +370,15 @@ class Mod extends Model implements SubscribableInterface
             'liked',
             'transferRequest',
             'subscribed',
-            'dependencies',
             'instructsTemplate',
             'members',
             'category',
-            'background'
+            'background',
+            'customDependencies'
         ]);
         $this->loadCount(['links', 'files']);
         $this->loadSum('files', 'size');
-        $this->append(['download', 'last_user_attribute', 'version', 'mod_type']);
+        $this->append(['download', 'last_user_attribute', 'version', 'mod_type', 'dependencies']);
         if (Auth::hasUser()) {
             $this->loadMissing('followed');
             $this->loadMissing('ignored');
@@ -536,7 +537,7 @@ class Mod extends Model implements SubscribableInterface
     /**
      * Depenencies of the mod for the instructions
      */
-    public function dependencies() : MorphMany
+    public function customDependencies() : MorphMany
     {
         return $this->morphMany(Dependency::class, 'dependable');
     }
@@ -707,6 +708,40 @@ class Mod extends Model implements SubscribableInterface
         $siteUrl = env('FRONTEND_URL');
 
         return "{$siteUrl}/mod/{$this->id}";
+    }
+
+    /**
+     * Returns a combination of the instructions template instructions and set custom instructions by user
+     *
+     * @return string
+     */
+    public function getInstructionsAttribute() {
+        $templateInst = $this->instructsTemplate?->instructions ?? '';
+        $inst = $this->custom_instructions ?? '';
+
+        $res = $templateInst;
+        if (!empty($res)) {
+            $res .= "\n\n";
+        }
+
+        return $res.$inst;
+    }
+
+    function getDependenciesAttribute() {
+        $depsDirty = [
+            ...$this->instructsTemplate?->dependencies ?? [],
+            ...$this->customDependencies
+        ];
+
+        $retDeps = [];
+
+        foreach ($depsDirty as $dep) {
+            if (!array_any($retDeps, fn($d) => $d->mod->id === $dep->mod->id)) {
+                $retDeps[] = $dep;
+            }
+        }
+
+        return $retDeps;
     }
 
     public function getDownload(bool $onlyFiles = false) {
