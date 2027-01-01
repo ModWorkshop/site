@@ -9,6 +9,7 @@
     "edit_mod": "Редактировать Мод",
     "error": "Ошибка",
     "last_updated": "Последнее обновление",
+    "sort_last_updated": "Последнее обновление",
     "by_user_time_ago": "{time} пользователем {user}",
     "updated_by_user_time_ago": "Обновлено {time} от {user}",
     "file_id": "ID файла",
