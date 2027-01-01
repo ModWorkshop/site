@@ -482,7 +482,6 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .content-block {
-    max-width: 100%;
     background-color: var(--content-bg-color);
     border-radius: var(--content-border-radius);
     box-shadow: var(--content-box-shadow);
