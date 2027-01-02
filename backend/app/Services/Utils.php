@@ -140,7 +140,7 @@ class Utils {
         if (empty($name)) {
             return '';
         }
-        return preg_replace('/[^A-Za-z0-9\s\-_]/', '', explode('.', $name)[0]);
+        return preg_replace('/[^A-Za-z0-9\s\-_\.]/', '', preg_replace('/\.{2,}/', '.', $name));
     }
 
     /**
@@ -150,7 +150,7 @@ class Utils {
      * @param integer $limit
      * @return string
      */
-    public static function safeFileType(string $name, int $limit = 1) {
+    public static function safeFileType(string $name, int $limit = 1): string {
         if (empty($name)) {
             return '';
         }
