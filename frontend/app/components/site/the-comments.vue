@@ -328,9 +328,9 @@ async function postComment() {
 			replyingComment.value.replies.push(comment);
 		} else if (comments.value) {
 			if (props.chronological) {
-				comments.value.data.unshift(comment);
-			} else {
 				comments.value.data.push(comment);
+			} else {
+				comments.value.data.unshift(comment);
 			}
 		}
 		commentContent.value = '';

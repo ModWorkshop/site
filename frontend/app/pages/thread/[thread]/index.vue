@@ -37,6 +37,7 @@
 			:get-special-tag="commentSpecialTag"
 			:can-comment="canComment"
 			:cannot-comment-reason="cannotCommentReason"
+			chronological
 			@mark-as-answer="markCommentAsAnswer"
 		/>
 	</m-flex>
